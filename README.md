@@ -1,87 +1,35 @@
-# Welcome to React Router!
+# Wacht Starter · React Router
 
-A modern, production-ready template for building full-stack React applications using React Router.
+A minimal React Router 7 app with [Wacht](https://wacht.dev) authentication wired in.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## What's wired
 
-## Features
+- `app/root.tsx` — `DeploymentProvider` mounted at the app root
+- `app/routes/account.tsx` — protected route using `authenticateRequest()` in the loader, with proper response-header forwarding
+- `.env.example` — Wacht keys
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Quick start
 
 ```bash
-npm install
+pnpm install
+cp .env.example .env   # paste your Wacht keys
+pnpm dev
 ```
 
-### Development
+Then open http://localhost:5173 and follow the hosted Wacht sign-in flow.
 
-Start the development server with HMR:
+## Use with Wacht Bench
+
+This starter is what `wacht init --starter react-router` clones. After it lands, run:
 
 ```bash
-npm run dev
+wacht init
 ```
 
-Your application will be available at `http://localhost:5173`.
+inside the new project to add `.wacht/`, `AGENTS.md`, and the bootstrap guide for editor agents.
 
-## Building for Production
+## Docs
 
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+- [React Router quickstart](https://wacht.dev/docs/sdks/react-router/quickstart)
+- [Server auth](https://wacht.dev/docs/sdks/react-router/server-auth)
+- [Components](https://wacht.dev/docs/sdks/react-router/components)
