@@ -12,9 +12,11 @@ A minimal React Router 7 app with [Wacht](https://wacht.dev) authentication wire
 
 ```bash
 pnpm install
-cp .env.example .env   # paste your Wacht keys
+wacht env pull                     # writes .env with a fresh deployment key
 pnpm dev
 ```
+
+Without the Wacht CLI: `cp .env.example .env` and paste the publishable + API keys from https://console.wacht.dev.
 
 Then open http://localhost:5173 and follow the hosted Wacht sign-in flow.
 
